@@ -13,7 +13,7 @@ drop in a picture of it, and the agent builds it for you, right inside SALOME.
   <em>Click to watch the presentation on YouTube (in French).</em>
 </p>
 
-Built on [salome-agent](https://github.com/bauj/salome-agent), the core engine, which you can also
+Built on [salome-agent](https://github.com/SalomePlatform/salome-agent), the core engine, which you can also
 run from the command line, without the SALOME window.
 
 ## What it can do
@@ -86,56 +86,18 @@ quality depends on the model you use, especially when reading images.
 
 There are two ways. Both were tested on the SALOME 9.16.0 package for Fedora 44.
 
-- **The install script** is the quickest, and leaves your SALOME untouched. Not sure? Use this one.
-- **SAT** builds the plugin into your SALOME installation.
+- **SAT** builds the plugin directly into your SALOME installation.
+- **The install script** is quicker and leaves your SALOME untouched.
 
 Either way, you need a SALOME that runs on Python 3.10 or newer, and internet access for GitHub and
 PyPI. The install takes about 500 MB, most of it Qt and Chromium: the chat window is a web page
 drawn in Qt WebEngine, and SALOME does not provide WebEngine, so a full copy is embedded.
 
-### With the install script
-
-You also need a Python 3.10+ on your system to run the chat window; set `PYTHON` to use a
-specific one. The script checks both Python versions for you.
-
-**1. Find your SALOME directory.** It is the directory you unpacked the SALOME package into,
-the one holding the `salome` launcher you normally start SALOME with:
-
-```
-~/SALOME-9.16.0-native-FD44-SRC/
-├── salome
-├── env_launch.sh
-├── BINARIES-FD44/
-└── ...
-```
-
-**2. Install**, giving that directory:
-
-```bash
-git clone --recursive https://github.com/bauj/salome-agent-gui.git
-cd salome-agent-gui
-./install.sh ~/SALOME-9.16.0-native-FD44-SRC
-```
-
-Everything goes in `~/.local/share/salome-agent-gui` (give another directory as a second
-argument). Nothing is written in your SALOME directory.
-
-**3. Start SALOME through the launcher the install created:**
-
-```bash
-~/.local/share/salome-agent-gui/salome-with-agent
-```
-
-Use this launcher every time: your usual `salome` still works, but does not show the plugin.
-
-To update: `git pull`, `git submodule update --init`, then run `install.sh` again.
-To uninstall: delete `~/.local/share/salome-agent-gui`.
-
 ### With SAT, directly in your SALOME installation
 
-If you prefer to install SALOME Agent directly in your SALOME installation, use SAT
-(salomeTools, SALOME's build tool). The plugin then becomes part of that SALOME, and you start it
-with its usual `salome` launcher. You need a package that includes SAT: its name ends in `-SRC`.
+Use SAT (salomeTools, SALOME's build tool) to install SALOME Agent directly in your SALOME
+installation. The plugin then becomes part of that SALOME, and you start it with its usual `salome`
+launcher. You need a package that includes SAT: its name ends in `-SRC`.
 
 Run all the commands below from the directory that holds the downloaded package.
 
@@ -149,11 +111,11 @@ mv SALOME-9.16.0-native-FD44-SRC SALOME-9.16.0-native-FD44
 (cd SALOME-9.16.0-native-FD44 && ./install_bin.sh)
 ```
 
-**2. Point SAT at the project that knows salome-agent-gui.** The product is defined in our
-[sat_salome fork](https://github.com/bauj/sat_salome/tree/feat/salome-agent-gui):
+**2. Point SAT at the official `sat_salome` project.** `salome_agent_gui` is defined in
+[SalomePlatform/sat_salome](https://github.com/SalomePlatform/sat_salome):
 
 ```bash
-git clone -b feat/salome-agent-gui https://github.com/bauj/sat_salome.git SAT_SALOME
+git clone https://github.com/SalomePlatform/sat_salome.git SAT_SALOME
 cp -r SALOME-9.16.0-native-FD44/sat SAT
 SAT/sat init --reset_projects
 SAT/sat init --add_project "$PWD/SAT_SALOME/salome.pyconf"
@@ -183,6 +145,44 @@ To update: close SALOME, run `git pull` and `git submodule update --init` in
 `SALOME-9.16.0-native-FD44/SOURCES/salome_agent_gui`, then
 `SAT/sat compile SALOME-9.16.0-native -p salome_agent_gui --force`.
 
+### With the install script
+
+You also need a Python 3.10+ on your system to run the chat window; set `PYTHON` to use a
+specific one. The script checks both Python versions for you.
+
+**1. Find your SALOME directory.** It is the directory you unpacked the SALOME package into,
+the one holding the `salome` launcher you normally start SALOME with:
+
+```
+~/SALOME-9.16.0-native-FD44-SRC/
+├── salome
+├── env_launch.sh
+├── BINARIES-FD44/
+└── ...
+```
+
+**2. Install**, giving that directory:
+
+```bash
+git clone --recursive https://github.com/SalomePlatform/salome-agent-gui.git
+cd salome-agent-gui
+./install.sh ~/SALOME-9.16.0-native-FD44-SRC
+```
+
+Everything goes in `~/.local/share/salome-agent-gui` (give another directory as a second
+argument). Nothing is written in your SALOME directory.
+
+**3. Start SALOME through the launcher the install created:**
+
+```bash
+~/.local/share/salome-agent-gui/salome-with-agent
+```
+
+Use this launcher every time: your usual `salome` still works, but does not show the plugin.
+
+To update: `git pull`, `git submodule update --init`, then run `install.sh` again.
+To uninstall: delete `~/.local/share/salome-agent-gui`.
+
 ## First start
 
 1. Open **Tools > Plugins > AI tools > SALOME agent**. This opens the chat window.
@@ -211,7 +211,7 @@ The gear icon opens the settings: your model, how finely the agent plans, how mu
 work, retries, batch mode and theme. Each option explains itself in a tooltip.
 
 They are saved in `~/.config/salome/salome-agent.json`. **Load config** switches to another file.
-The [configuration reference](https://github.com/bauj/salome-agent/blob/main/docs/configuration.md)
+The [configuration reference](https://github.com/SalomePlatform/salome-agent/blob/main/docs/configuration.md)
 describes every setting.
 
 ## Use it from Claude Code, Gemini CLI or Claude Desktop (MCP)
